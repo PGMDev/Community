@@ -27,8 +27,8 @@ public class SkinManager {
     cache.onSkinRefresh(player, skin);
   }
 
-  public Skin getDisguiseSkin(Player player) {
-    return cache.getDisguiseSkin(player);
+  public Skin getFakeSkin(Player player) {
+    return cache.getFakeSkin(player);
   }
 
   public void disable() {
