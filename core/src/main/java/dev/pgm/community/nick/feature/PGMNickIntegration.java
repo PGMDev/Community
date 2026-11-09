@@ -4,7 +4,6 @@ import static dev.pgm.community.util.PlayerIdentities.IDENTITIES;
 
 import dev.pgm.community.Community;
 import dev.pgm.community.CommunityPermissions;
-import dev.pgm.community.utils.VisibilityUtils;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -27,6 +26,7 @@ import tc.oc.pgm.api.integration.NickIntegration;
 import tc.oc.pgm.api.player.MatchPlayer;
 import tc.oc.pgm.events.PlayerJoinMatchEvent;
 import tc.oc.pgm.events.PlayerPartyChangeEvent;
+import tc.oc.pgm.util.Players;
 import tc.oc.pgm.util.skin.Skin;
 
 public class PGMNickIntegration implements NickIntegration, Listener {
@@ -63,16 +63,13 @@ public class PGMNickIntegration implements NickIntegration, Listener {
   }
 
   @Override
-  public @Nullable Skin getPlayerSkin(@NonNull Player player, Player viewer) {
-    return VisibilityUtils.shouldRevealDisguise(viewer, player) ? null : getDisguiseSkin(player);
-  }
-
   public @Nullable Skin getDisguiseSkin(@NonNull Player player) {
     return nick.isNicked(player.getUniqueId())
         ? nick.getSkinManager().getDisguiseSkin(player)
         : null;
   }
 
+  @Override
   public boolean canRevealDisguise(Player player, CommandSender viewer) {
     return viewer.hasPermission(CommunityPermissions.NICKNAME_VIEW);
   }
@@ -81,9 +78,7 @@ public class PGMNickIntegration implements NickIntegration, Listener {
     String nickName = getNick(player);
     MatchPlayer matchPlayer = PGM.get().getMatchManager().getPlayer(player);
 
-    if (nickName == null
-        || matchPlayer == null
-        || VisibilityUtils.shouldRevealDisguise(viewer, player)) {
+    if (nickName == null || matchPlayer == null || Players.shouldRevealDisguise(viewer, player)) {
       IDENTITIES.clearIdentity(player, viewer);
       return;
     }

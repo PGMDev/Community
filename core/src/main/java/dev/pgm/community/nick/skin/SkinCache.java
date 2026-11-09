@@ -62,7 +62,8 @@ class SkinCache implements Listener {
   public void onPlayerQuit(PlayerQuitEvent event) {
     Player player = event.getPlayer();
     if (canUseSkin(player)) {
-      offlineSkins.put(player.getUniqueId(), PLAYER_UTILS.getPlayerSkin(player));
+      Skin skin = PLAYER_UTILS.getPlayerSkin(player);
+      if (!skin.isEmpty()) offlineSkins.put(player.getUniqueId(), skin);
     }
 
     assignedSkins.remove(player.getUniqueId());
