@@ -61,6 +61,10 @@ public interface CommunityPermissions {
   // Friends
   String FRIENDSHIP = ROOT + ".friendship"; // Access to /friend commands
 
+  // Ignore
+  String IGNORE = ROOT + ".ignore"; // Access to /ignore commands
+  String IGNORE_BYPASS = IGNORE + ".bypass"; // Messages can't be ignored by other players
+
   // Nicknames
   String NICKNAME = ROOT + ".nick"; // Access to /nick (random)
   String NICKNAME_SET = NICKNAME + ".set"; // Access to /nick set
