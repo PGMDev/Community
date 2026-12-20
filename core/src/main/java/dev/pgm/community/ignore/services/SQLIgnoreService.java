@@ -60,7 +60,7 @@ public class SQLIgnoreService extends SQLFeatureBase<IgnoredPlayer, String> impl
                 UUID.fromString(row.getString("player")),
                 UUID.fromString(row.getString("target")),
                 row.getString("nick"),
-                Instant.ofEpochMilli(row.getLong("date"))),
+                Instant.ofEpochMilli(row.getLong("ignoreDate"))),
             target)
         .thenApply(results -> {
           List<IgnoredPlayer> loaded = new CopyOnWriteArrayList<>(results);
