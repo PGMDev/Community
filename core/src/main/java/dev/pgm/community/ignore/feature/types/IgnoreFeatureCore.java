@@ -83,7 +83,7 @@ public class IgnoreFeatureCore extends FeatureBase implements IgnoreFeature {
         return CompletableFuture.completedFuture(IgnoreResult.LIMIT_REACHED);
       }
 
-      return store.save(new IgnoredPlayer(playerId, targetId, nick)).thenApply(ignore -> {
+      return store.save(new IgnoredPlayer(playerId, targetId, nick)).thenApply(saved -> {
         broadcastInvalidation(playerId);
         return IgnoreResult.IGNORED;
       });
@@ -92,7 +92,7 @@ public class IgnoreFeatureCore extends FeatureBase implements IgnoreFeature {
 
   @Override
   public CompletableFuture<Void> unignore(IgnoredPlayer ignore) {
-    return store.delete(ignore).thenAccept(ignored -> broadcastInvalidation(ignore.playerId()));
+    return store.delete(ignore).thenAccept(deleted -> broadcastInvalidation(ignore.playerId()));
   }
 
   @Override
@@ -108,9 +108,10 @@ public class IgnoreFeatureCore extends FeatureBase implements IgnoreFeature {
 
       // An ignored nick only applies while in use, and an ignored name only while it's visible,
       // so ignores never reveal who is behind a nick
-      if (ignore.nick() != null
+      boolean applies = ignore.nick() != null
           ? ignore.nick().equalsIgnoreCase(nick)
-          : VisibilityUtils.shouldRevealDisguise(viewer, sender)) return true;
+          : VisibilityUtils.shouldRevealDisguise(viewer, sender);
+      if (applies) return true;
     }
     return false;
   }
@@ -137,7 +138,7 @@ public class IgnoreFeatureCore extends FeatureBase implements IgnoreFeature {
     }
   }
 
-  @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+  @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
   public void onChat(ChannelMessageEvent<?> event) {
     if (event.getChannel() instanceof PrivateMessageChannel
         || event.getChannel() instanceof AdminChannel) return;
