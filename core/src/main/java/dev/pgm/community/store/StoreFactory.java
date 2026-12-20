@@ -4,6 +4,8 @@ import dev.pgm.community.assistance.store.AssistanceStore;
 import dev.pgm.community.assistance.store.SQLAssistanceStore;
 import dev.pgm.community.friends.store.FriendStore;
 import dev.pgm.community.friends.store.SQLFriendStore;
+import dev.pgm.community.ignore.store.IgnoreStore;
+import dev.pgm.community.ignore.store.SQLIgnoreStore;
 import dev.pgm.community.moderation.ModerationConfig;
 import dev.pgm.community.moderation.store.ModerationStore;
 import dev.pgm.community.moderation.store.SQLModerationStore;
@@ -48,6 +50,7 @@ public final class StoreFactory {
     private final SessionStore sessions;
     private final RequestStore requests;
     private final FriendStore friends;
+    private final IgnoreStore ignores;
     private final NickStore nicks;
     private final SettingsStore settings;
 
@@ -58,6 +61,7 @@ public final class StoreFactory {
       this.sessions = new SQLSessionStore();
       this.requests = new SQLRequestStore();
       this.friends = new SQLFriendStore();
+      this.ignores = new SQLIgnoreStore();
       this.nicks = new SQLNickStore(new NickConfig(config));
       this.settings = new SQLSettingsStore();
     }
@@ -90,6 +94,11 @@ public final class StoreFactory {
     @Override
     public FriendStore friends() {
       return friends;
+    }
+
+    @Override
+    public IgnoreStore ignores() {
+      return ignores;
     }
 
     @Override

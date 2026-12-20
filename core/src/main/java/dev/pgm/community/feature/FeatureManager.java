@@ -11,6 +11,8 @@ import dev.pgm.community.freeze.FreezeFeature;
 import dev.pgm.community.friends.feature.FriendshipFeature;
 import dev.pgm.community.friends.feature.types.FriendshipFeatureCore;
 import dev.pgm.community.history.MatchHistoryFeature;
+import dev.pgm.community.ignore.feature.IgnoreFeature;
+import dev.pgm.community.ignore.feature.types.IgnoreFeatureCore;
 import dev.pgm.community.info.InfoCommandsFeature;
 import dev.pgm.community.mobs.MobFeature;
 import dev.pgm.community.moderation.feature.ModerationFeature;
@@ -47,6 +49,7 @@ public class FeatureManager {
   private final ModerationFeature moderation;
   private final UsersFeature users;
   private final FriendshipFeature friends;
+  private final IgnoreFeature ignores;
   private final NetworkFeature network;
   private final NickFeature nick;
   private final RequestFeature requests;
@@ -85,6 +88,7 @@ public class FeatureManager {
     this.friends =
         new FriendshipFeatureCore(config, logger, users, stores.friends(), settings, network);
     this.nick = new NickFeatureCore(config, logger, users, stores.nicks());
+    this.ignores = new IgnoreFeatureCore(config, logger, stores.ignores(), network);
     this.requests = new RequestFeatureCore(config, logger, users, network, stores.requests());
     this.altRisk = new AltRiskFeature(config, logger, users, sessions, moderation);
 
@@ -147,6 +151,10 @@ public class FeatureManager {
 
   public FriendshipFeature getFriendships() {
     return friends;
+  }
+
+  public IgnoreFeature getIgnores() {
+    return ignores;
   }
 
   public MotdFeature getMotd() {
@@ -224,6 +232,7 @@ public class FeatureManager {
     getMutations().getConfig().reload(config);
     getBroadcast().getConfig().reload(config);
     getNick().getConfig().reload(config);
+    getIgnores().getConfig().reload(config);
     getCommandAudit().getConfig().reload(config);
     getNetworkChat().getConfig().reload(config);
     getRequests().getConfig().reload(config);
@@ -255,6 +264,7 @@ public class FeatureManager {
     if (getMutations().isEnabled()) getMutations().disable();
     if (getBroadcast().isEnabled()) getBroadcast().disable();
     if (getNick().isEnabled()) getNick().disable();
+    if (getIgnores().isEnabled()) getIgnores().disable();
     if (getCommandAudit().isEnabled()) getCommandAudit().disable();
     if (getNetworkChat().isEnabled()) getNetworkChat().disable();
     if (getRequests().isEnabled()) getRequests().disable();
