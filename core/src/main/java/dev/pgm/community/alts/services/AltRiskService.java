@@ -1,7 +1,5 @@
 package dev.pgm.community.alts.services;
 
-import com.google.common.collect.Lists;
-import com.google.common.collect.Sets;
 import dev.pgm.community.alts.AltRiskConfig;
 import dev.pgm.community.alts.AltRiskLevel;
 import dev.pgm.community.alts.AltRiskLinkedAccount;
@@ -19,12 +17,13 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class AltRiskService {
 
@@ -73,8 +72,8 @@ public class AltRiskService {
                 0,
                 AltRiskLevel.fromScore(0, config.getMediumThreshold(), config.getHighThreshold()),
                 Instant.now(),
-                Lists.newArrayList(),
-                Lists.newArrayList());
+                new ArrayList<>(),
+                new ArrayList<>());
             return CompletableFuture.completedFuture(
                 directEvasion.map(id -> withDirectEvasion(empty, id)).orElse(empty));
           }
@@ -112,7 +111,7 @@ public class AltRiskService {
           Session altSession = altSessionFuture.join();
           List<Punishment> punishments = punishmentsFuture.join();
 
-          Set<String> sharedIps = Sets.newHashSet(targetKnownIps);
+          Set<String> sharedIps = new HashSet<>(targetKnownIps);
           sharedIps.retainAll(altKnownIps);
 
           List<AltRiskSignal> signals = new ArrayList<>();

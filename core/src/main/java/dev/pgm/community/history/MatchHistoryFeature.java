@@ -4,10 +4,10 @@ import static dev.pgm.community.utils.PGMUtils.isPGMEnabled;
 import static net.kyori.adventure.text.Component.text;
 import static net.kyori.adventure.text.Component.translatable;
 
-import com.google.common.collect.Lists;
 import dev.pgm.community.feature.FeatureBase;
 import dev.pgm.community.utils.CommandAudience;
 import dev.pgm.community.utils.PaginatedComponentResults;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
@@ -20,7 +20,7 @@ import tc.oc.pgm.util.text.TextFormatter;
 
 public class MatchHistoryFeature extends FeatureBase {
 
-  private final List<MatchHistoryEntry> entries = Lists.newArrayList();
+  private final List<MatchHistoryEntry> entries = new ArrayList<>();
 
   public MatchHistoryFeature(Configuration config, Logger logger) {
     super(new MatchHistoryConfig(config), logger, "Match History (PGM)");

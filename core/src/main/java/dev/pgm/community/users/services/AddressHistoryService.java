@@ -3,10 +3,10 @@ package dev.pgm.community.users.services;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
-import com.google.common.collect.Sets;
 import dev.pgm.community.database.DatabaseExecutor;
 import dev.pgm.community.database.Query;
 import java.time.Instant;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -127,9 +127,9 @@ public class AddressHistoryService implements AddressQuery {
   public CompletableFuture<Set<String>> getKnownIps(UUID playerId) {
     return getIpIds(playerId).thenApplyAsync(addressHistory -> {
       if (addressHistory.getAddresses().isEmpty()) {
-        return Sets.newHashSet();
+        return new HashSet<>();
       }
-      Set<String> ips = Sets.newHashSet();
+      Set<String> ips = new HashSet<>();
       for (String ipId : addressHistory.getAddresses()) {
         ResolvedIP ip = resolvedIPCache.getUnchecked(ipId);
         if (!ip.isLoaded()) {
@@ -148,7 +148,7 @@ public class AddressHistoryService implements AddressQuery {
 
   public CompletableFuture<Set<UUID>> getAlternateAccounts(UUID playerId) {
     return getIpIds(playerId).thenApplyAsync(history -> {
-      Set<UUID> ids = Sets.newHashSet();
+      Set<UUID> ids = new HashSet<>();
 
       for (String address : history.getAddresses()) {
         IpAlts addressAlts = altsCache.getUnchecked(address);
@@ -178,7 +178,7 @@ public class AddressHistoryService implements AddressQuery {
 
     public IpAlts(String ipId) {
       this.ipId = ipId;
-      this.playerIds = Sets.newHashSet();
+      this.playerIds = new HashSet<>();
       this.loaded = false;
     }
 
@@ -237,7 +237,7 @@ public class AddressHistoryService implements AddressQuery {
 
     public AddressHistory(UUID playerId) {
       this.playerId = playerId;
-      this.addressesIds = Sets.newHashSet();
+      this.addressesIds = new HashSet<>();
       this.loaded = false;
     }
 

@@ -3,6 +3,7 @@ package dev.pgm.community.utils;
 import com.google.common.collect.Lists;
 import dev.pgm.community.utils.compatibility.Materials;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -38,7 +39,7 @@ public class PGMUtils {
   }
 
   public static List<String> convertMapNames(List<MapInfo> maps) {
-    List<String> names = Lists.newArrayList();
+    List<String> names = new ArrayList<>();
     if (isPGMEnabled()) {
       names = maps.stream()
           .map(MapInfo::getName)
@@ -164,7 +165,7 @@ public class PGMUtils {
   }
 
   public static List<MatchPlayer> getPlayers(String permissionFilter) {
-    if (!isPGMEnabled()) return Lists.newArrayList();
+    if (!isPGMEnabled()) return new ArrayList<>();
     return getMatch().getPlayers().stream()
         .filter(mp -> mp.getBukkit().hasPermission(permissionFilter))
         .collect(Collectors.toList());

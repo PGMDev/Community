@@ -2,11 +2,11 @@ package dev.pgm.community.commands;
 
 import static net.kyori.adventure.text.Component.text;
 
-import com.google.common.collect.Sets;
 import dev.pgm.community.Community;
 import dev.pgm.community.CommunityCommand;
 import dev.pgm.community.CommunityPermissions;
 import dev.pgm.community.utils.CommandAudience;
+import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
@@ -30,8 +30,8 @@ import tc.oc.pgm.util.Audience;
 
 public class ContainerCommand extends CommunityCommand implements Listener {
 
-  private final Set<UUID> clickingPlayers = Sets.newHashSet();
-  private final Set<UUID> editingPlayers = Sets.newHashSet();
+  private final Set<UUID> clickingPlayers = new HashSet<>();
+  private final Set<UUID> editingPlayers = new HashSet<>();
 
   private static final Component EXIT_MESSAGE =
       text("Exited container editing mode", NamedTextColor.GRAY);

@@ -1,11 +1,11 @@
 package dev.pgm.community.mutations.types.items;
 
 import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
 import dev.pgm.community.mutations.Mutation;
 import dev.pgm.community.mutations.MutationType;
 import dev.pgm.community.mutations.types.KitMutationBase;
 import dev.pgm.community.utils.compatibility.Materials;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
 import org.bukkit.Material;
@@ -29,7 +29,7 @@ public class CannonSuppliesMutation extends KitMutationBase {
   // Order is to allow partial kits to build functional cannons. The more items the player receives
   // the more complicated the cannons they can build
   static List<Kit> spawnKit = Lists.newArrayList(new ItemKit(
-      Maps.newHashMap(),
+      new HashMap<>(),
       preventSharing(Lists.newArrayList(
           new ItemStack(Material.TNT, 64),
           new ItemStack(Material.WATER_BUCKET),

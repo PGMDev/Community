@@ -10,7 +10,6 @@ import static tc.oc.pgm.util.text.TemporalComponent.duration;
 import static tc.oc.pgm.util.text.TemporalComponent.relativePastApproximate;
 
 import com.google.common.collect.Lists;
-import com.google.common.collect.Sets;
 import dev.pgm.community.Community;
 import dev.pgm.community.CommunityCommand;
 import dev.pgm.community.CommunityPermissions;
@@ -36,6 +35,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -580,8 +580,8 @@ public class UserInfoCommands extends CommunityCommand {
   }
 
   private void showOnlineAlts(CommandAudience audience, int page) {
-    Set<Component> altAccounts = Sets.newHashSet();
-    Set<UUID> accountedFor = Sets.newHashSet();
+    Set<Component> altAccounts = new HashSet<>();
+    Set<UUID> accountedFor = new HashSet<>();
 
     for (Player player : Bukkit.getOnlinePlayers()) {
       Set<UUID> alts = getOnlineAltAccounts(player);
@@ -598,8 +598,8 @@ public class UserInfoCommands extends CommunityCommand {
 
   private void showBannedAlts(CommandAudience audience, int page) {
     CompletableFuture.runAsync(() -> {
-      Set<Component> altAccounts = Sets.newHashSet();
-      Set<UUID> accountedFor = Sets.newHashSet();
+      Set<Component> altAccounts = new HashSet<>();
+      Set<UUID> accountedFor = new HashSet<>();
 
       for (Player player : Bukkit.getOnlinePlayers()) {
         Set<UUID> alts = users.getAlternateAccounts(player.getUniqueId()).join();
@@ -710,7 +710,7 @@ public class UserInfoCommands extends CommunityCommand {
   }
 
   private Set<UUID> getOnlineAltAccounts(Player target) {
-    Set<UUID> sameIPs = Sets.newHashSet();
+    Set<UUID> sameIPs = new HashSet<>();
     String address = target.getAddress().getAddress().getHostAddress();
 
     for (Player other : Bukkit.getOnlinePlayers()) {

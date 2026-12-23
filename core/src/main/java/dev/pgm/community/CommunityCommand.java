@@ -3,7 +3,6 @@ package dev.pgm.community;
 import static net.kyori.adventure.text.Component.text;
 import static tc.oc.pgm.util.player.PlayerComponent.player;
 
-import com.google.common.collect.Sets;
 import dev.pgm.community.users.feature.UsersFeature;
 import dev.pgm.community.utils.CommandAudience;
 import dev.pgm.community.utils.MessageUtils;
@@ -11,6 +10,7 @@ import dev.pgm.community.utils.NameUtils;
 import dev.pgm.community.utils.PGMUtils;
 import dev.pgm.community.utils.VisibilityUtils;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -108,7 +108,7 @@ public abstract class CommunityCommand {
 
     List<Player> allOnline = new ArrayList<>(Bukkit.getOnlinePlayers());
 
-    Set<Player> targets = Sets.newHashSet();
+    Set<Player> targets = new HashSet<>();
     Component text;
     if (isAll) {
       targets.addAll(allOnline);

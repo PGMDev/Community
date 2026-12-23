@@ -3,13 +3,13 @@ package dev.pgm.community.friends.services;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
-import com.google.common.collect.Sets;
 import dev.pgm.community.database.DatabaseExecutor;
 import dev.pgm.community.feature.SQLFeatureBase;
 import dev.pgm.community.friends.Friendship;
 import dev.pgm.community.friends.Friendship.FriendshipStatus;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -143,7 +143,7 @@ public class SQLFriendshipService extends SQLFeatureBase<Friendship, String>
 
     public PlayerFriendships(UUID playerId) {
       this.playerId = playerId;
-      this.friendships = Sets.newHashSet();
+      this.friendships = new HashSet<>();
       this.loaded = false;
     }
 

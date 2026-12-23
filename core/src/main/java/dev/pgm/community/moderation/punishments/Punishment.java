@@ -7,7 +7,6 @@ import static net.kyori.adventure.title.Title.Times.times;
 import static net.kyori.adventure.title.Title.title;
 import static tc.oc.pgm.util.text.TemporalComponent.duration;
 
-import com.google.common.collect.Lists;
 import dev.pgm.community.Community;
 import dev.pgm.community.moderation.ModerationConfig;
 import dev.pgm.community.moderation.punishments.types.BanPunishment;
@@ -22,6 +21,7 @@ import dev.pgm.community.utils.MessageUtils;
 import dev.pgm.community.utils.Sounds;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -259,7 +259,7 @@ public class Punishment implements Comparable<Punishment> {
   /** Formats a string for multi-line kick message */
   public String formatPunishmentScreen(
       ModerationConfig config, Component issuerName, boolean disguised) {
-    List<Component> lines = Lists.newArrayList();
+    List<Component> lines = new ArrayList<>();
 
     lines.add(empty());
     lines.add(getType()

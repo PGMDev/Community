@@ -5,8 +5,6 @@ import static tc.oc.pgm.util.player.PlayerComponent.player;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
-import com.google.common.collect.Lists;
-import com.google.common.collect.Sets;
 import dev.pgm.community.Community;
 import dev.pgm.community.CommunityPermissions;
 import dev.pgm.community.events.PlayerPardonEvent;
@@ -35,7 +33,9 @@ import dev.pgm.community.utils.NameUtils;
 import dev.pgm.community.utils.PGMUtils;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.Objects;
@@ -94,7 +94,7 @@ public class ModerationFeatureCore extends FeatureBase implements ModerationFeat
     this.store = store;
     this.users = users;
     this.network = network;
-    this.recents = Sets.newHashSet();
+    this.recents = new HashSet<>();
     this.muteCache = CacheBuilder.newBuilder().build();
     this.banEvasionCache = CacheBuilder.newBuilder()
         .expireAfterWrite(getModerationConfig().getEvasionExpireMins(), TimeUnit.MINUTES)
@@ -188,7 +188,7 @@ public class ModerationFeatureCore extends FeatureBase implements ModerationFeat
           .getStoredId(target)
           .thenApplyAsync(uuid -> uuid != null && uuid.isPresent()
               ? store.queryList(uuid.get().toString()).join()
-              : Lists.newArrayList());
+              : new ArrayList<>());
     }
     return store.queryList(target);
   }

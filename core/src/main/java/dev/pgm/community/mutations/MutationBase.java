@@ -1,9 +1,9 @@
 package dev.pgm.community.mutations;
 
-import com.google.common.collect.Sets;
 import dev.pgm.community.Community;
 import dev.pgm.community.mutations.options.MutationOption;
 import java.util.Collection;
+import java.util.HashSet;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
@@ -44,7 +44,7 @@ public abstract class MutationBase implements Mutation, Listener {
 
   @Override
   public Collection<MutationOption> getOptions() {
-    return Sets.newHashSet();
+    return new HashSet<>();
   }
 
   @Override

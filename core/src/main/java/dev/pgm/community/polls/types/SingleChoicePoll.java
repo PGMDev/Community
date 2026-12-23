@@ -1,11 +1,11 @@
 package dev.pgm.community.polls.types;
 
 import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
 import dev.pgm.community.polls.PollThreshold;
 import dev.pgm.community.polls.ending.EndAction;
 import dev.pgm.community.polls.response.SingleChoiceResponseConverter;
 import java.time.Duration;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -27,7 +27,7 @@ public class SingleChoicePoll extends BasicPoll {
       EndAction action) {
     super(question, creator, threshold, duration);
     this.action = action;
-    this.votes = Maps.newHashMap();
+    this.votes = new HashMap<>();
   }
 
   @Override
@@ -91,11 +91,10 @@ public class SingleChoicePoll extends BasicPoll {
 
   private Map<UUID, Boolean> getOnlineVotes() {
     return votes.entrySet().stream()
-        .filter(
-            entry -> {
-              Player player = Bukkit.getPlayer(entry.getKey());
-              return player != null && player.isOnline();
-            })
+        .filter(entry -> {
+          Player player = Bukkit.getPlayer(entry.getKey());
+          return player != null && player.isOnline();
+        })
         .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
   }
 }

@@ -3,12 +3,12 @@ package dev.pgm.community.requests.supervotes;
 import static net.kyori.adventure.text.Component.text;
 import static tc.oc.pgm.util.player.PlayerComponent.player;
 
-import com.google.common.collect.Sets;
 import dev.pgm.community.Community;
 import dev.pgm.community.requests.RequestConfig;
 import dev.pgm.community.utils.BroadcastUtils;
 import dev.pgm.community.utils.MessageUtils;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -35,7 +35,7 @@ public class SuperVoteManager {
   public SuperVoteManager(RequestConfig config, Logger logger) {
     this.config = config;
     this.logger = logger;
-    this.activeSuperVoters = Sets.newHashSet();
+    this.activeSuperVoters = new HashSet<>();
     this.selectedVoteCounts = new HashMap<>();
     this.playerPermissions = new HashMap<>();
   }

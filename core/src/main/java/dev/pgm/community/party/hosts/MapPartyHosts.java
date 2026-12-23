@@ -3,11 +3,10 @@ package dev.pgm.community.party.hosts;
 import static net.kyori.adventure.text.Component.text;
 import static tc.oc.pgm.util.nms.PlayerUtils.PLAYER_UTILS;
 
-import com.google.common.collect.Maps;
-import com.google.common.collect.Sets;
 import dev.pgm.community.Community;
 import dev.pgm.community.CommunityPermissions;
 import dev.pgm.community.utils.BroadcastUtils;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -42,11 +41,11 @@ public class MapPartyHosts {
 
   public MapPartyHosts(UUID host, Permission hostPermission) {
     this.mainHost = host;
-    this.subHosts = Sets.newHashSet();
-    this.nameCache = Maps.newHashMap();
-    this.skinCache = Maps.newHashMap();
+    this.subHosts = new HashSet<>();
+    this.nameCache = new HashMap<>();
+    this.skinCache = new HashMap<>();
     this.hostPermission = hostPermission;
-    this.permissions = Maps.newHashMap();
+    this.permissions = new HashMap<>();
   }
 
   public void setMainHost(Player player) {

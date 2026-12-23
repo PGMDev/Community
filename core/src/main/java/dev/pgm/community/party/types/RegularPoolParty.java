@@ -1,6 +1,5 @@
 package dev.pgm.community.party.types;
 
-import com.google.common.collect.Lists;
 import dev.pgm.community.party.MapPartyBase;
 import dev.pgm.community.party.MapPartyConfig;
 import dev.pgm.community.party.MapPartyType;
@@ -9,6 +8,7 @@ import dev.pgm.community.party.hosts.MapPartyHosts;
 import dev.pgm.community.party.settings.MapPartySettings;
 import dev.pgm.community.utils.PGMUtils;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -84,6 +84,6 @@ public class RegularPoolParty extends MapPartyBase {
 
   @Override
   public List<MapInfo> getCustomMaps() {
-    return Lists.newArrayList();
+    return new ArrayList<>();
   }
 }
