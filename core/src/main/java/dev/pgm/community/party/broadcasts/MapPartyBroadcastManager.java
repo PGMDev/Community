@@ -4,7 +4,6 @@ import static net.kyori.adventure.text.Component.text;
 import static tc.oc.pgm.util.bukkit.BukkitUtils.colorize;
 import static tc.oc.pgm.util.text.TextParser.parseDuration;
 
-import com.google.common.collect.Lists;
 import com.google.common.collect.Range;
 import dev.pgm.community.Community;
 import dev.pgm.community.party.MapParty;
@@ -13,6 +12,7 @@ import dev.pgm.community.party.feature.MapPartyFeature;
 import dev.pgm.community.utils.BroadcastUtils;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent.Builder;
@@ -71,8 +71,8 @@ public class MapPartyBroadcastManager {
   }
 
   private void parsePartyLines(MapParty party) {
-    this.specficTimes = Lists.newArrayList();
-    this.randomTimes = Lists.newArrayList();
+    this.specficTimes = new ArrayList<>();
+    this.randomTimes = new ArrayList<>();
 
     List<String> lines = config.getBroadcastMessages();
 

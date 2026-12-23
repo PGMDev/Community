@@ -1,10 +1,10 @@
 package dev.pgm.community.mutations.types.world;
 
-import com.google.common.collect.Sets;
 import dev.pgm.community.Community;
 import dev.pgm.community.mutations.Mutation;
 import dev.pgm.community.mutations.MutationType;
 import dev.pgm.community.mutations.types.ScheduledMutationBase;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import org.bukkit.Bukkit;
@@ -76,7 +76,7 @@ public class StormMutation extends ScheduledMutationBase {
   }
 
   private Set<MatchPlayer> selectRandomPlayers(int amount) {
-    Set<MatchPlayer> chosen = Sets.newHashSet();
+    Set<MatchPlayer> chosen = new HashSet<>();
     List<MatchPlayer> everyone = match.getParticipants().stream().toList();
     if (!everyone.isEmpty()) {
       int retrys = 0;

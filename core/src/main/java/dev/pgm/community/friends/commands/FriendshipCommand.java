@@ -9,7 +9,6 @@ import static tc.oc.pgm.util.text.TemporalComponent.relativePastApproximate;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
-import com.google.common.collect.Sets;
 import dev.pgm.community.Community;
 import dev.pgm.community.CommunityCommand;
 import dev.pgm.community.CommunityPermissions;
@@ -30,6 +29,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -494,7 +494,7 @@ public class FriendshipCommand extends CommunityCommand {
 
   private static class FakeRequests {
 
-    private final Set<String> nicknames = Sets.newHashSet();
+    private final Set<String> nicknames = new HashSet<>();
 
     public boolean hasRequest(String nickname) {
       return nicknames.contains(nickname);

@@ -5,10 +5,10 @@ import static net.kyori.adventure.text.Component.text;
 import static net.kyori.adventure.text.JoinConfiguration.separator;
 import static tc.oc.pgm.util.text.TemporalComponent.duration;
 
-import com.google.common.collect.Lists;
 import dev.pgm.community.Community;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -46,7 +46,7 @@ public class MessageUtils {
   }
 
   public static String formatKickScreenMessage(String headerTitle, List<Component> lines) {
-    List<Component> message = Lists.newArrayList();
+    List<Component> message = new ArrayList<>();
 
     Component header =
         text(LegacyFormatUtils.horizontalLineHeading(headerTitle, ChatColor.DARK_GRAY));

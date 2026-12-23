@@ -3,7 +3,6 @@ package dev.pgm.community.party.menu.hosts;
 import static dev.pgm.community.util.PlayerUtils.PLAYER_UTILS;
 import static tc.oc.pgm.util.bukkit.BukkitUtils.colorize;
 
-import com.google.common.collect.Lists;
 import dev.pgm.community.party.feature.MapPartyFeature;
 import dev.pgm.community.party.hosts.MapPartyHosts;
 import dev.pgm.community.party.menu.MapPartyMenu;
@@ -12,6 +11,7 @@ import fr.minuskube.inv.ClickableItem;
 import fr.minuskube.inv.content.InventoryContents;
 import fr.minuskube.inv.content.Pagination;
 import fr.minuskube.inv.content.SlotIterator;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -122,7 +122,7 @@ public class HostMenu extends MapPartyMenu {
     String displayName = online ? player.getDisplayName() : "&3" + hosts.getCachedName(playerId);
     Skin skin = hosts.getCachedSkin(playerId);
 
-    List<String> lore = Lists.newArrayList();
+    List<String> lore = new ArrayList<>();
 
     if (mainHost) {
       lore.add(colorize("&e&lMain Event Host"));

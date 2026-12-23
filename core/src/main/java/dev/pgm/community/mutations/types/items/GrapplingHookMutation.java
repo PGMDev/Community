@@ -6,12 +6,12 @@ import static dev.pgm.community.util.EventUtils.EVENT_UTILS;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
 import dev.pgm.community.Community;
 import dev.pgm.community.mutations.Mutation;
 import dev.pgm.community.mutations.MutationType;
 import dev.pgm.community.mutations.types.KitMutationBase;
 import java.time.Instant;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -57,7 +57,7 @@ public class GrapplingHookMutation extends KitMutationBase {
 
   @Override
   public List<Kit> getKits() {
-    return Lists.newArrayList(new ItemKit(Maps.newHashMap(), Lists.newArrayList(getGrappleHook())));
+    return Lists.newArrayList(new ItemKit(new HashMap<>(), Lists.newArrayList(getGrappleHook())));
   }
 
   public ItemStack getGrappleHook() {

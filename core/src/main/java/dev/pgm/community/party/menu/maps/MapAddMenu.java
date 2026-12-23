@@ -5,7 +5,6 @@ import static net.kyori.adventure.text.Component.text;
 import static tc.oc.pgm.util.bukkit.BukkitUtils.colorize;
 
 import com.google.common.collect.Lists;
-import com.google.common.collect.Sets;
 import dev.pgm.community.party.feature.MapPartyFeature;
 import dev.pgm.community.party.menu.MapPartyMenu;
 import dev.pgm.community.utils.compatibility.Enchantments;
@@ -14,7 +13,9 @@ import fr.minuskube.inv.ClickableItem;
 import fr.minuskube.inv.content.InventoryContents;
 import fr.minuskube.inv.content.Pagination;
 import fr.minuskube.inv.content.SlotIterator;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -50,9 +51,9 @@ public class MapAddMenu extends MapPartyMenu {
     super(feature, TITLE, ROWS, HOST_ONLY, viewer);
 
     this.maps = Lists.newArrayList(PGM.get().getMapLibrary().getMaps());
-    this.tags = Lists.newArrayList();
+    this.tags = new ArrayList<>();
 
-    Set<MapTag> tags = Sets.newHashSet();
+    Set<MapTag> tags = new HashSet<>();
     for (MapInfo map : maps) {
       tags.addAll(map.getTags());
     }

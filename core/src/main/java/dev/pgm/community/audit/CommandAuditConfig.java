@@ -1,7 +1,7 @@
 package dev.pgm.community.audit;
 
-import com.google.common.collect.Lists;
 import dev.pgm.community.feature.config.FeatureConfigImpl;
+import java.util.ArrayList;
 import java.util.List;
 import org.bukkit.configuration.Configuration;
 
@@ -65,7 +65,7 @@ public class CommandAuditConfig extends FeatureConfigImpl {
   }
 
   private List<String> normalizeCommandList(List<String> list) {
-    List<String> normalized = Lists.newArrayList();
+    List<String> normalized = new ArrayList<>();
     if (list == null) {
       return normalized;
     }
@@ -82,7 +82,7 @@ public class CommandAuditConfig extends FeatureConfigImpl {
   }
 
   private List<String> normalizePermissionList(List<String> list) {
-    List<String> normalized = Lists.newArrayList();
+    List<String> normalized = new ArrayList<>();
     if (list == null) {
       return normalized;
     }

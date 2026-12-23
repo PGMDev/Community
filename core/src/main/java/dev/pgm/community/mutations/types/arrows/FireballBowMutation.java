@@ -1,10 +1,10 @@
 package dev.pgm.community.mutations.types.arrows;
 
-import com.google.common.collect.Sets;
 import dev.pgm.community.mutations.Mutation;
 import dev.pgm.community.mutations.MutationBase;
 import dev.pgm.community.mutations.MutationType;
 import dev.pgm.community.mutations.types.BowMutation;
+import java.util.HashSet;
 import java.util.Set;
 import org.bukkit.entity.Fireball;
 import org.bukkit.event.HandlerList;
@@ -30,9 +30,8 @@ public class FireballBowMutation extends MutationBase implements BowMutation {
   @Override
   public void enable() {
     super.enable();
-    this.module =
-        new ModifyBowProjectileMatchModule(
-            match, Fireball.class, 1, Sets.newHashSet(), StaticFilter.ALLOW);
+    this.module = new ModifyBowProjectileMatchModule(
+        match, Fireball.class, 1, new HashSet<>(), StaticFilter.ALLOW);
     module.enable();
     match.addListener(module, MatchScope.RUNNING);
   }

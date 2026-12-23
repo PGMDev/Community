@@ -6,10 +6,10 @@ import static tc.oc.pgm.util.player.PlayerComponent.player;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
 import dev.pgm.community.moderation.tools.ToolBase;
 import dev.pgm.community.moderation.tools.menu.TeleportTargetMenu;
 import dev.pgm.community.utils.Sounds;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -29,11 +29,10 @@ public class TeleportHook extends ToolBase {
   private static final Material MATERIAL = Material.TRIPWIRE_HOOK;
 
   private static final String NAME = "&c&lPlayer Hook";
-  private static final List<String> LORE =
-      Lists.newArrayList(
-          "&7Right-click &bplayer &7to select target",
-          "&7Right-click &bair &7to open menu",
-          "&7Left-Click to &ateleport");
+  private static final List<String> LORE = Lists.newArrayList(
+      "&7Right-click &bplayer &7to select target",
+      "&7Right-click &bair &7to open menu",
+      "&7Left-Click to &ateleport");
 
   private final Cache<UUID, String> clickCache;
   private final Map<UUID, UUID> hooks;
@@ -41,8 +40,9 @@ public class TeleportHook extends ToolBase {
 
   public TeleportHook(int slot, boolean enabled) {
     super(slot, enabled);
-    this.hooks = Maps.newHashMap();
-    this.clickCache = CacheBuilder.newBuilder().expireAfterWrite(1, TimeUnit.SECONDS).build();
+    this.hooks = new HashMap<>();
+    this.clickCache =
+        CacheBuilder.newBuilder().expireAfterWrite(1, TimeUnit.SECONDS).build();
     this.menu = new TeleportTargetMenu(this);
   }
 
@@ -107,12 +107,11 @@ public class TeleportHook extends ToolBase {
     this.hooks.put(sender.getUniqueId(), target.getUniqueId());
 
     Audience viewer = Audience.get(sender);
-    Component targetConfirmation =
-        text()
-            .append(text("You are now targeting "))
-            .append(player(target, NameStyle.FANCY))
-            .color(NamedTextColor.GRAY)
-            .build();
+    Component targetConfirmation = text()
+        .append(text("You are now targeting "))
+        .append(player(target, NameStyle.FANCY))
+        .color(NamedTextColor.GRAY)
+        .build();
     viewer.sendMessage(targetConfirmation);
     viewer.playSound(Sounds.TARGET_CONFIRM);
   }

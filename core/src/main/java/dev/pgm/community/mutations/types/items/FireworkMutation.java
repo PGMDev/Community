@@ -3,14 +3,14 @@ package dev.pgm.community.mutations.types.items;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
-import com.google.common.collect.Sets;
 import dev.pgm.community.Community;
 import dev.pgm.community.mutations.Mutation;
 import dev.pgm.community.mutations.MutationType;
 import dev.pgm.community.mutations.types.KitMutationBase;
 import dev.pgm.community.utils.compatibility.Materials;
 import dev.pgm.community.utils.compatibility.PotionEffects;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
@@ -61,7 +61,7 @@ public class FireworkMutation extends KitMutationBase {
 
   public FireworkMutation(Match match) {
     super(match, MutationType.FIREWORK);
-    this.fireworks = Sets.newHashSet();
+    this.fireworks = new HashSet<>();
   }
 
   @Override
@@ -146,7 +146,7 @@ public class FireworkMutation extends KitMutationBase {
 
   private static ItemKit getFireworkKit() {
     return new ItemKit(
-        Maps.newHashMap(), Lists.newArrayList(getFirework(null, Type.BURST, FIREWORK_POWER)));
+        new HashMap<>(), Lists.newArrayList(getFirework(null, Type.BURST, FIREWORK_POWER)));
   }
 
   private static ItemStack getFirework(@Nullable Color color, Type type, int power) {

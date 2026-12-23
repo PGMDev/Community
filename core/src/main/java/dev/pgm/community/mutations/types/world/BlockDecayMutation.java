@@ -1,6 +1,5 @@
 package dev.pgm.community.mutations.types.world;
 
-import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import dev.pgm.community.mutations.Mutation;
 import dev.pgm.community.mutations.MutationType;
@@ -8,6 +7,7 @@ import dev.pgm.community.mutations.options.MutationOption;
 import dev.pgm.community.mutations.options.MutationRangeOption;
 import dev.pgm.community.mutations.types.ScheduledMutationBase;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -32,7 +32,7 @@ public class BlockDecayMutation extends ScheduledMutationBase {
       1,
       60);
 
-  private final Map<Location, Long> placedBlocks = Maps.newHashMap();
+  private final Map<Location, Long> placedBlocks = new HashMap<>();
 
   public BlockDecayMutation(Match match) {
     super(match, MutationType.BLOCK_DECAY, 1);
