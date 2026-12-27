@@ -29,6 +29,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.jspecify.annotations.Nullable;
 import tc.oc.pgm.api.event.ChannelMessageEvent;
@@ -124,13 +125,14 @@ public class IgnoreFeatureCore extends FeatureBase implements IgnoreFeature {
 
   @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
   public void onPrivateMessage(ChannelMessageEvent<?> event) {
+    if (!isEnabled()) return;
     if (!(event.getChannel() instanceof PrivateMessageChannel)
         || !(event.getTarget() instanceof MatchPlayer target)) return;
 
     MatchPlayer sender = event.getSender();
     if (sender == null) return;
 
-    if (isIgnoring(sender.getBukkit(), target.getBukkit())) {
+    if (isIgnoring(sender.getBukkit(), target.getBukkit()) && !canBypass(target.getBukkit())) {
       event.setCancelled(text("You have ignored ").append(target.getName()));
     } else if (isIgnoring(target.getBukkit(), sender.getBukkit())
         && !canBypass(sender.getBukkit())) {
@@ -140,6 +142,7 @@ public class IgnoreFeatureCore extends FeatureBase implements IgnoreFeature {
 
   @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
   public void onChat(ChannelMessageEvent<?> event) {
+    if (!isEnabled()) return;
     if (event.getChannel() instanceof PrivateMessageChannel
         || event.getChannel() instanceof AdminChannel) return;
 
@@ -167,6 +170,11 @@ public class IgnoreFeatureCore extends FeatureBase implements IgnoreFeature {
   @EventHandler
   public void onPreLogin(AsyncPlayerPreLoginEvent event) {
     getIgnored(event.getUniqueId());
+  }
+
+  @EventHandler
+  public void onJoin(PlayerJoinEvent event) {
+    getIgnored(event.getPlayer().getUniqueId());
   }
 
   @EventHandler

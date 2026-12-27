@@ -19,8 +19,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.event.ClickEvent;
-import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -166,7 +164,8 @@ public class IgnoreCommand extends CommunityCommand {
 
   private void sendIgnoreList(CommandAudience sender, List<IgnoredPlayer> ignored, int page) {
     int perPage = 8;
-    int pages = (ignored.size() + perPage - 1) / perPage;
+    int pages = Math.max(1, (ignored.size() + perPage - 1) / perPage);
+    page = Math.clamp(page, 1, pages);
 
     Component paginated = TextFormatter.paginate(
         text("Ignored Players"), page, pages, NamedTextColor.DARK_AQUA, NamedTextColor.AQUA, true);
@@ -181,13 +180,10 @@ public class IgnoreCommand extends CommunityCommand {
             : users.renderUsername(data.targetId(), NameStyle.FANCY).join();
         String target = data.nick() != null ? data.nick() : data.targetId().toString();
 
-        Component unignoreButton = text()
-            .append(text("["))
-            .append(text("✕", NamedTextColor.RED))
-            .append(text("]"))
-            .hoverEvent(HoverEvent.showText(text("Click to unignore", NamedTextColor.RED)))
-            .clickEvent(ClickEvent.runCommand("/unignore " + target))
-            .build();
+        Component unignoreButton = button(
+            text("✕", NamedTextColor.RED),
+            "/unignore " + target,
+            text("Click to unignore", NamedTextColor.RED));
 
         return text()
             .append(text((index + 1) + ". "))
