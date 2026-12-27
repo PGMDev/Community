@@ -43,7 +43,7 @@ public class ViaServerLinks {
         // fine.
         Community.get()
             .getLogger()
-            .info("Queuing SERVER_LINKS packet for player " + player
+            .fine("Queuing SERVER_LINKS packet for player " + player
                 + " because they are still in config phase");
         maybeConfigState.addClientboundPacketToQueue(serverLinksPacket);
       } else {
