@@ -3,11 +3,11 @@ package dev.pgm.community.mutations.types.items;
 import static dev.pgm.community.util.InventoryUtils.INVENTORY_UTILS;
 
 import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
 import dev.pgm.community.Community;
 import dev.pgm.community.mutations.Mutation;
 import dev.pgm.community.mutations.MutationType;
 import dev.pgm.community.mutations.types.KitMutationBase;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
 import org.bukkit.Location;
@@ -54,7 +54,7 @@ public class PotionMutation extends KitMutationBase {
 
   private static Kit getRandomPotionKit() {
     boolean randomSplash = Community.get().getRandom().nextBoolean();
-    return new ItemKit(Maps.newHashMap(), Lists.newArrayList(getRandomPotionItem(randomSplash)));
+    return new ItemKit(new HashMap<>(), Lists.newArrayList(getRandomPotionItem(randomSplash)));
   }
 
   public static ItemStack getRandomPotionItem(boolean splash) {

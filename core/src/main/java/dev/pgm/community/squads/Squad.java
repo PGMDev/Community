@@ -1,9 +1,15 @@
 package dev.pgm.community.squads;
 
 import com.google.common.collect.Iterables;
-import java.util.*;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Objects;
+import java.util.SequencedMap;
+import java.util.Set;
+import java.util.UUID;
 import java.util.stream.Stream;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import tc.oc.pgm.api.PGM;
 import tc.oc.pgm.api.player.MatchPlayer;
 import tc.oc.pgm.util.Audience;
@@ -33,7 +39,7 @@ public class Squad implements Audience {
   }
 
   @Override
-  public net.kyori.adventure.audience.@NotNull Audience audience() {
+  public net.kyori.adventure.audience.@NonNull Audience audience() {
     return audience;
   }
 
@@ -47,7 +53,7 @@ public class Squad implements Audience {
   }
 
   public boolean toggleAutojoin(UUID player) {
-    return Boolean.TRUE.equals(players.computeIfPresent(player, (k, v) -> !v));
+    return Boolean.TRUE.equals(players.computeIfPresent(player, (_, v) -> !v));
   }
 
   public Set<UUID> getInvites() {

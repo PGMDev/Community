@@ -1,10 +1,10 @@
 package dev.pgm.community.network.types;
 
-import com.google.common.collect.Sets;
 import dev.pgm.community.Community;
 import dev.pgm.community.network.feature.NetworkFeatureBase;
 import dev.pgm.community.network.subs.NetworkSubscriber;
 import dev.pgm.community.network.updates.NetworkUpdate;
+import java.util.HashSet;
 import java.util.Set;
 import java.util.logging.Logger;
 import org.bukkit.configuration.Configuration;
@@ -28,9 +28,9 @@ public class RedisNetworkFeature extends NetworkFeatureBase {
 
   public RedisNetworkFeature(Configuration config, Logger logger) {
     super(config, logger, "Network (Redis)");
-    this.subscribers = Sets.newHashSet();
-    this.activeSubscribers = Sets.newHashSet();
-    this.subscriptionConnections = Sets.newHashSet();
+    this.subscribers = new HashSet<>();
+    this.activeSubscribers = new HashSet<>();
+    this.subscriptionConnections = new HashSet<>();
     this.lifecycleLock = new Object();
 
     if (getConfig().isEnabled()) enable();

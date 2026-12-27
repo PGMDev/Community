@@ -4,7 +4,6 @@ import static dev.pgm.community.util.Effects.EFFECTS;
 import static tc.oc.pgm.util.bukkit.BukkitUtils.colorize;
 
 import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import dev.pgm.community.Community;
 import dev.pgm.community.mutations.Mutation;
@@ -14,7 +13,9 @@ import dev.pgm.community.mutations.options.MutationOption;
 import dev.pgm.community.mutations.options.MutationRangeOption;
 import dev.pgm.community.mutations.types.KitMutationBase;
 import dev.pgm.community.utils.compatibility.Materials;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -98,7 +99,7 @@ public class ExplosionMutation extends KitMutationBase {
   private static final String EXPLOSION_METADATA = "mutation_explosion";
   private static final ItemTag<String> EXPLOSION_KIT = ItemTag.newString(EXPLOSION_METADATA);
 
-  private final Map<UUID, Long> lastLaunch = Maps.newHashMap();
+  private final Map<UUID, Long> lastLaunch = new HashMap<>();
 
   public ExplosionMutation(Match match) {
     super(match, MutationType.EXPLOSION);
@@ -228,15 +229,15 @@ public class ExplosionMutation extends KitMutationBase {
   }
 
   private static Kit getTNTKit() {
-    return new ItemKit(Maps.newHashMap(), getTNTItems());
+    return new ItemKit(new HashMap<>(), getTNTItems());
   }
 
   private static Kit getTNTLauncherKit() {
-    return new ItemKit(Maps.newHashMap(), Lists.newArrayList(getTNTLauncherItem()));
+    return new ItemKit(new HashMap<>(), Lists.newArrayList(getTNTLauncherItem()));
   }
 
   private static Kit getFireballKit() {
-    return new ItemKit(Maps.newHashMap(), Lists.newArrayList(getFireballItem()));
+    return new ItemKit(new HashMap<>(), Lists.newArrayList(getFireballItem()));
   }
 
   @Override
@@ -287,7 +288,7 @@ public class ExplosionMutation extends KitMutationBase {
 
   private static ItemStack applyLore(ItemStack stack) {
     ItemMeta meta = stack.getItemMeta();
-    List<String> lore = Lists.newArrayList();
+    List<String> lore = new ArrayList<>();
     if (stack.getLore() != null) {
       lore = stack.getLore();
     }

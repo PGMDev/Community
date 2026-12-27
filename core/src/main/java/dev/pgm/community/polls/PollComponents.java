@@ -3,7 +3,6 @@ package dev.pgm.community.polls;
 import static net.kyori.adventure.text.Component.empty;
 import static net.kyori.adventure.text.Component.text;
 
-import com.google.common.collect.Lists;
 import dev.pgm.community.polls.commands.PollVoteCommands;
 import dev.pgm.community.polls.ending.EndAction;
 import dev.pgm.community.polls.ending.types.NullEndAction;
@@ -115,7 +114,7 @@ public interface PollComponents {
   }
 
   default void sendPollBroadcast(Poll poll) {
-    List<Component> lines = Lists.newArrayList();
+    List<Component> lines = new ArrayList<>();
     lines.add(TextFormatter.horizontalLineHeading(
         null, text("Server Poll", NamedTextColor.AQUA), NamedTextColor.YELLOW));
     lines.add(text(" "));
@@ -132,7 +131,7 @@ public interface PollComponents {
   }
 
   default void sendBooleanPollResults(Poll poll, long yay, long nay, boolean success) {
-    List<Component> lines = Lists.newArrayList();
+    List<Component> lines = new ArrayList<>();
 
     final NamedTextColor lineColor = success ? NamedTextColor.GREEN : NamedTextColor.RED;
 
@@ -215,7 +214,7 @@ public interface PollComponents {
 
   default void sendMultiChoicePollResults(
       Poll poll, Map<EndAction, Integer> voteCounts, EndAction winningAction) {
-    List<Component> lines = Lists.newArrayList();
+    List<Component> lines = new ArrayList<>();
 
     Component header = TextFormatter.horizontalLineHeading(
         null, text("Poll Results", NamedTextColor.AQUA), NamedTextColor.GREEN);
@@ -470,7 +469,7 @@ public interface PollComponents {
     audience.sendMessage(TextFormatter.horizontalLineHeading(
         audience.getSender(), text(title, NamedTextColor.AQUA), NamedTextColor.GRAY));
 
-    List<Component> optionLines = Lists.newArrayList();
+    List<Component> optionLines = new ArrayList<>();
     int i = 0;
     for (EndAction e : options) {
       optionLines.add(createEndActionLine(e, i, options.size() > 1 && builder));

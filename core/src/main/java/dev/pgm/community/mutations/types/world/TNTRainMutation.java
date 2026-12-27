@@ -2,7 +2,6 @@ package dev.pgm.community.mutations.types.world;
 
 import static dev.pgm.community.util.Effects.EFFECTS;
 
-import com.google.common.collect.Lists;
 import dev.pgm.community.Community;
 import dev.pgm.community.mutations.Mutation;
 import dev.pgm.community.mutations.types.ScheduledMutationBase;
@@ -59,7 +58,7 @@ public class TNTRainMutation extends ScheduledMutationBase {
   public void run() {
     List<MatchPlayer> players = new ArrayList<>(match.getParticipants());
     if (players.isEmpty()) return;
-    List<MatchPlayer> spawned = Lists.newArrayList();
+    List<MatchPlayer> spawned = new ArrayList<>();
     while (spawned.size() < Math.min(MAX_PLAYERS_PER_RUN, players.size())) {
       MatchPlayer randomPl = players.get(random.nextInt(players.size()));
       if (randomPl != null && !spawned.contains(randomPl)) {

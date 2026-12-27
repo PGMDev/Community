@@ -2,13 +2,13 @@ package dev.pgm.community.party;
 
 import static tc.oc.pgm.util.text.TextParser.parseDuration;
 
-import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
 import dev.pgm.community.Community;
 import dev.pgm.community.CommunityPermissions;
 import dev.pgm.community.feature.config.FeatureConfigImpl;
 import dev.pgm.community.party.presets.MapPartyPreset;
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.bukkit.configuration.Configuration;
@@ -166,9 +166,9 @@ public class MapPartyConfig extends FeatureConfigImpl {
 
   private List<MapPartyPreset> parsePresets(ConfigurationSection section) {
     if (section == null) {
-      return Lists.newArrayList();
+      return new ArrayList<>();
     }
-    List<MapPartyPreset> presetList = Lists.newArrayList();
+    List<MapPartyPreset> presetList = new ArrayList<>();
     for (String key : section.getKeys(false)) {
       presetList.add(MapPartyPreset.of(section.getConfigurationSection(key)));
     }
@@ -176,9 +176,9 @@ public class MapPartyConfig extends FeatureConfigImpl {
   }
 
   private Permission parsePermissions(List<String> permissions) {
-    Map<String, Boolean> nodes = Maps.newHashMap();
+    Map<String, Boolean> nodes = new HashMap<>();
     if (permissions == null) {
-      permissions = Lists.newArrayList();
+      permissions = new ArrayList<>();
     }
     for (String node : permissions) {
       if (node == null) continue;

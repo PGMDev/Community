@@ -1,7 +1,6 @@
 package dev.pgm.community.mutations.types.arrows;
 
 import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import dev.pgm.community.Community;
 import dev.pgm.community.mutations.Mutation;
@@ -13,6 +12,7 @@ import dev.pgm.community.mutations.types.KitMutationBase;
 import dev.pgm.community.utils.compatibility.Enchantments;
 import dev.pgm.community.utils.compatibility.Materials;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -49,7 +49,7 @@ public class WebSlingersMutation extends KitMutationBase implements BowMutation 
 
   public WebSlingersMutation(Match match) {
     super(match, MutationType.WEB_SLINGERS, getWebBowKit());
-    this.webLocations = Maps.newHashMap();
+    this.webLocations = new HashMap<>();
   }
 
   @Override
@@ -130,7 +130,7 @@ public class WebSlingersMutation extends KitMutationBase implements BowMutation 
 
   private static ItemKit getWebBowKit() {
     return new ItemKit(
-        Maps.newHashMap(), Lists.newArrayList(getWebBow(), new ItemStack(Material.ARROW)));
+        new HashMap<>(), Lists.newArrayList(getWebBow(), new ItemStack(Material.ARROW)));
   }
 
   private static ItemStack getWebBow() {

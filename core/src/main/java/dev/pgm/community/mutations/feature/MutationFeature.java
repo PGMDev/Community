@@ -4,7 +4,6 @@ import static dev.pgm.community.utils.PGMUtils.isPGMEnabled;
 import static net.kyori.adventure.text.Component.newline;
 import static net.kyori.adventure.text.Component.text;
 
-import com.google.common.collect.Sets;
 import dev.pgm.community.CommunityPermissions;
 import dev.pgm.community.feature.FeatureBase;
 import dev.pgm.community.mutations.Mutation;
@@ -41,6 +40,7 @@ import dev.pgm.community.utils.CommandAudience;
 import dev.pgm.community.utils.Sounds;
 import fr.minuskube.inv.InventoryManager;
 import fr.minuskube.inv.SmartInventory;
+import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 import java.util.logging.Logger;
@@ -65,7 +65,7 @@ public class MutationFeature extends FeatureBase {
   public MutationFeature(Configuration config, Logger logger, InventoryManager inventory) {
     super(new MutationConfig(config), logger, "Mutations (PGM)");
     this.inventory = inventory;
-    this.mutations = Sets.newHashSet();
+    this.mutations = new HashSet<>();
 
     if (getConfig().isEnabled() && isPGMEnabled()) {
       enable();

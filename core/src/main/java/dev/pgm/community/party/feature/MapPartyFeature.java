@@ -90,7 +90,7 @@ public class MapPartyFeature extends FeatureBase {
       //                if (party != null && party.canAddMaps()) {
       //                  return PGMUtils.convertMapNames(party.getCustomMaps());
       //                }
-      //                return Lists.newArrayList();
+      //                return new ArrayList<>();
       //              });
 
       Community.get()

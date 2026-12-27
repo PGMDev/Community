@@ -3,7 +3,6 @@ package dev.pgm.community.requests.services;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
-import com.google.common.collect.Lists;
 import dev.pgm.community.database.DatabaseExecutor;
 import dev.pgm.community.feature.SQLFeatureBase;
 import dev.pgm.community.requests.RequestProfile;
@@ -102,7 +101,7 @@ public class SQLRequestService extends SQLFeatureBase<RequestProfile, String>
 
   @Override
   public CompletableFuture<List<RequestProfile>> queryList(String target) {
-    return CompletableFuture.completedFuture(Lists.newArrayList());
+    return CompletableFuture.completedFuture(new ArrayList<>());
   }
 
   @Override

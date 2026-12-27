@@ -2,11 +2,11 @@ package dev.pgm.community.assistance;
 
 import static tc.oc.pgm.util.text.TextParser.parseDuration;
 
-import com.google.common.collect.Lists;
 import dev.pgm.community.assistance.menu.ReportCategory;
 import dev.pgm.community.assistance.menu.ReportReason;
 import dev.pgm.community.feature.config.FeatureConfigImpl;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import org.bukkit.Material;
 import org.bukkit.configuration.Configuration;
@@ -131,14 +131,14 @@ public class ReportConfig extends FeatureConfigImpl {
     this.reportExpireTime = parseDuration(config.getString(REPORT_EXPIRE_KEY));
     this.reportNotifyTime = parseDuration(config.getString(NOTIFY_EXPIRE_KEY));
 
-    this.categories = Lists.newArrayList();
+    this.categories = new ArrayList<>();
     ConfigurationSection categories = config.getConfigurationSection(CATEGORIES_KEY);
     if (categories != null) {
       for (String category : categories.getKeys(false)) {
         String name = config.getString(getNameKey(category));
         String icon = config.getString(getIconKey(category));
         List<String> desc = config.getStringList(getDescriptionKey(category));
-        List<ReportReason> reasons = Lists.newArrayList();
+        List<ReportReason> reasons = new ArrayList<>();
         ConfigurationSection reasonSection = config.getConfigurationSection(getReasonKey(category));
         if (reasonSection != null) {
           for (String reason : reasonSection.getKeys(false)) {

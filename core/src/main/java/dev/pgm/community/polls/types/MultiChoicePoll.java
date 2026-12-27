@@ -2,11 +2,11 @@ package dev.pgm.community.polls.types;
 
 import static net.kyori.adventure.text.Component.text;
 
-import com.google.common.collect.Maps;
 import dev.pgm.community.polls.PollThreshold;
 import dev.pgm.community.polls.ending.EndAction;
 import dev.pgm.community.polls.response.MultiChoiceResponseConverter;
 import java.time.Duration;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -30,7 +30,7 @@ public class MultiChoicePoll extends BasicPoll {
       List<EndAction> options) {
     super(question, creator, threshold, duration);
     this.options = options;
-    this.votes = Maps.newHashMap();
+    this.votes = new HashMap<>();
   }
 
   @Override
@@ -60,7 +60,7 @@ public class MultiChoicePoll extends BasicPoll {
         winningAction.execute(creatorPlayer);
       }
 
-      Map<EndAction, Integer> tallyVotes = Maps.newHashMap();
+      Map<EndAction, Integer> tallyVotes = new HashMap<>();
       for (int i = 0; i < optionVoteCounts.length; i++) {
         tallyVotes.put(options.get(i), optionVoteCounts[i]);
       }

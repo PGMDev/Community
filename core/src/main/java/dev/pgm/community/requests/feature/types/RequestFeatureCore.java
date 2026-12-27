@@ -12,7 +12,6 @@ import static tc.oc.pgm.util.text.TemporalComponent.duration;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
-import com.google.common.collect.Maps;
 import dev.pgm.community.Community;
 import dev.pgm.community.CommunityPermissions;
 import dev.pgm.community.feature.FeatureBase;
@@ -50,8 +49,18 @@ import dev.pgm.community.utils.VisibilityUtils;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
-import java.util.*;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Queue;
+import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
@@ -1234,7 +1243,7 @@ public class RequestFeatureCore extends FeatureBase implements RequestFeature {
 
   @Override
   public Map<MapInfo, Integer> getRequests() {
-    Map<MapInfo, Integer> requestCounts = Maps.newHashMap();
+    Map<MapInfo, Integer> requestCounts = new HashMap<>();
     requests
         .asMap()
         .values()

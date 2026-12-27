@@ -3,7 +3,6 @@ package dev.pgm.community.party.menu;
 import static dev.pgm.community.util.PlayerUtils.PLAYER_UTILS;
 import static tc.oc.pgm.util.bukkit.BukkitUtils.colorize;
 
-import com.google.common.collect.Lists;
 import dev.pgm.community.party.MapParty;
 import dev.pgm.community.party.MapPartyMessages;
 import dev.pgm.community.party.MapPartyType;
@@ -16,6 +15,7 @@ import dev.pgm.community.party.presets.MapPartyPreset;
 import dev.pgm.community.utils.compatibility.Materials;
 import fr.minuskube.inv.ClickableItem;
 import fr.minuskube.inv.content.InventoryContents;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import org.bukkit.Bukkit;
@@ -193,7 +193,7 @@ public class MapPartyMainMenu extends MapPartyMenu {
   }
 
   private ClickableItem getPresetIcon(MapPartyPreset preset) {
-    List<String> lore = Lists.newArrayList();
+    List<String> lore = new ArrayList<>();
     lore.add(colorize("&6Description&7: &3" + preset.description()));
     lore.add(colorize("&6Mode&7: &a" + preset.getType().getName()));
 

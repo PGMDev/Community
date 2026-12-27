@@ -7,13 +7,13 @@ import static tc.oc.pgm.util.player.PlayerComponent.player;
 import static tc.oc.pgm.util.text.TemporalComponent.duration;
 import static tc.oc.pgm.util.text.TemporalComponent.relativePastApproximate;
 
-import com.google.common.collect.Lists;
 import dev.pgm.community.CommunityPermissions;
 import dev.pgm.community.party.history.MapPartyHistoryEntry;
 import dev.pgm.community.utils.BroadcastUtils;
 import dev.pgm.community.utils.MessageUtils;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent.Builder;
@@ -22,7 +22,7 @@ import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import tc.oc.pgm.util.named.NameStyle;
 import tc.oc.pgm.util.text.TextFormatter;
 import tc.oc.pgm.util.text.TextTranslations;
@@ -180,7 +180,7 @@ public class MapPartyMessages {
 
   private static List<Component> getMultiLinePartyMessage(
       MapParty party, NamedTextColor color, Component... messages) {
-    List<Component> lines = Lists.newArrayList();
+    List<Component> lines = new ArrayList<>();
     lines.add(TextFormatter.horizontalLineHeading(null, party.getStyledName(), color));
     for (int i = 0; i < messages.length; i++) {
       lines.add(messages[i]);

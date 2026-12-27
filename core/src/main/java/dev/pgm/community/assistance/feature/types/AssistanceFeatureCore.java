@@ -6,7 +6,6 @@ import static net.kyori.adventure.text.Component.translatable;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
-import com.google.common.collect.Lists;
 import dev.pgm.community.CommunityPermissions;
 import dev.pgm.community.assistance.AssistanceRequest;
 import dev.pgm.community.assistance.AssistanceRequest.RequestType;
@@ -32,6 +31,7 @@ import fr.minuskube.inv.InventoryManager;
 import fr.minuskube.inv.SmartInventory;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -186,9 +186,8 @@ public class AssistanceFeatureCore extends FeatureBase implements AssistanceFeat
       // CONVERT TO UUID if username
       return users
           .getStoredId(target)
-          .thenApplyAsync(uuid -> uuid.isPresent()
-              ? store.queryList(uuid.get().toString()).join()
-              : Lists.newArrayList());
+          .thenApplyAsync(uuid ->
+              uuid.isPresent() ? store.queryList(uuid.get().toString()).join() : new ArrayList<>());
     }
 
     return store.queryList(target);

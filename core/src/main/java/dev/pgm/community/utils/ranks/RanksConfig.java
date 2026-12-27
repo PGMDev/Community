@@ -1,6 +1,6 @@
 package dev.pgm.community.utils.ranks;
 
-import com.google.common.collect.Lists;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
@@ -24,7 +24,7 @@ public class RanksConfig {
   }
 
   public void reload(Configuration config) {
-    ranks = Lists.newArrayList();
+    ranks = new ArrayList<>();
 
     Set<String> rankNames = config.getConfigurationSection(RANKS_KEY).getKeys(false);
     for (String rankName : rankNames) {

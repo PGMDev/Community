@@ -1,8 +1,8 @@
 package dev.pgm.community.friends.feature;
 
-import com.google.common.collect.Maps;
-import com.google.common.collect.Sets;
 import dev.pgm.community.Community;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -17,7 +17,7 @@ public class PGMFriendIntegration implements FriendIntegration {
   private final Map<UUID, Set<UUID>> friends;
 
   public PGMFriendIntegration() {
-    this.friends = Maps.newHashMap();
+    this.friends = new HashMap<>();
     enable();
   }
 
@@ -35,7 +35,7 @@ public class PGMFriendIntegration implements FriendIntegration {
   }
 
   public boolean isFriend(UUID playerId, UUID friendId) {
-    return friends.getOrDefault(playerId, Sets.newHashSet()).contains(friendId);
+    return friends.getOrDefault(playerId, new HashSet<>()).contains(friendId);
   }
 
   public void callUpdateEvents(UUID playerId, Set<UUID> friendIds) {

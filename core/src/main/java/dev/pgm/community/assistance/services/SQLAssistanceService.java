@@ -3,11 +3,11 @@ package dev.pgm.community.assistance.services;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
-import com.google.common.collect.Lists;
 import dev.pgm.community.Community;
 import dev.pgm.community.assistance.Report;
 import dev.pgm.community.database.DatabaseExecutor;
 import dev.pgm.community.feature.SQLFeatureBase;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -87,7 +87,7 @@ public class SQLAssistanceService extends SQLFeatureBase<Report, String>
 
     public PlayerReports(UUID playerId) {
       this.playerId = playerId;
-      this.reports = Lists.newArrayList();
+      this.reports = new ArrayList<>();
       this.loaded = false;
     }
 

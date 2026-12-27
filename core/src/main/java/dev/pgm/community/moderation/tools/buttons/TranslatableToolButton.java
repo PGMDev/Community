@@ -3,6 +3,7 @@ package dev.pgm.community.moderation.tools.buttons;
 import static net.kyori.adventure.text.Component.translatable;
 
 import com.google.common.collect.Lists;
+import java.util.ArrayList;
 import java.util.List;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -24,7 +25,7 @@ public abstract class TranslatableToolButton extends ToolButtonBase {
       String loreKey,
       Material material,
       int amount) {
-    super(viewer, "", Lists.newArrayList(), material, amount);
+    super(viewer, "", new ArrayList<>(), material, amount);
     this.nameKey = nameKey;
     this.loreKey = loreKey;
     this.nameColor = color;

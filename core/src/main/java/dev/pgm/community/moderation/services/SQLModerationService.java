@@ -3,7 +3,6 @@ package dev.pgm.community.moderation.services;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
-import com.google.common.collect.Lists;
 import dev.pgm.community.database.DatabaseExecutor;
 import dev.pgm.community.feature.SQLFeatureBase;
 import dev.pgm.community.moderation.ModerationConfig;
@@ -12,6 +11,7 @@ import dev.pgm.community.moderation.punishments.PunishmentType;
 import dev.pgm.community.moderation.punishments.types.ExpirablePunishment;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -94,7 +94,7 @@ public class SQLModerationService extends SQLFeatureBase<Punishment, String>
             true)
         .thenApplyAsync(results -> {
           if (results == null) {
-            return Lists.newArrayList();
+            return new ArrayList<>();
           }
           return results;
         });
@@ -213,7 +213,7 @@ public class SQLModerationService extends SQLFeatureBase<Punishment, String>
             Instant.now().toEpochMilli() - period.toMillis(),
             RECENT_LIMIT)
         .thenApplyAsync(results -> {
-          List<Punishment> punishments = Lists.newArrayList();
+          List<Punishment> punishments = new ArrayList<>();
           if (results != null && !results.isEmpty()) {
             punishments.addAll(results);
           }
@@ -235,7 +235,7 @@ public class SQLModerationService extends SQLFeatureBase<Punishment, String>
 
     public PlayerPunishments(UUID playerId) {
       this.playerId = playerId;
-      this.punishments = Lists.newArrayList();
+      this.punishments = new ArrayList<>();
       this.loaded = false;
     }
 

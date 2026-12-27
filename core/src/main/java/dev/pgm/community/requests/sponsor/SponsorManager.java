@@ -3,8 +3,6 @@ package dev.pgm.community.requests.sponsor;
 import static dev.pgm.community.utils.MessageUtils.formatTokenTransaction;
 import static net.kyori.adventure.text.Component.text;
 
-import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
 import dev.pgm.community.Community;
 import dev.pgm.community.CommunityPermissions;
 import dev.pgm.community.requests.MapCooldown;
@@ -21,6 +19,7 @@ import dev.pgm.community.utils.PGMUtils;
 import dev.pgm.community.utils.PGMUtils.MapSizeBounds;
 import dev.pgm.community.utils.Sounds;
 import java.time.Duration;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
@@ -52,8 +51,8 @@ public class SponsorManager {
   public SponsorManager(RequestFeature requests, RequestConfig config) {
     this.requests = requests;
     this.config = config;
-    this.mapCooldown = Maps.newHashMap();
-    this.sponsors = Lists.newLinkedList();
+    this.mapCooldown = new HashMap<>();
+    this.sponsors = new LinkedList<>();
     this.currentSponsor = null;
   }
 

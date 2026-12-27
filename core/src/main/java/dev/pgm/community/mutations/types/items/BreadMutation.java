@@ -4,7 +4,6 @@ import static dev.pgm.community.util.InventoryUtils.INVENTORY_UTILS;
 
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
 import dev.pgm.community.Community;
 import dev.pgm.community.mutations.Mutation;
 import dev.pgm.community.mutations.MutationType;
@@ -230,11 +229,11 @@ public class BreadMutation extends KitMutationBase {
     UUID playerId = player.getId();
     if (badBreadSet.contains(playerId)) {
       player.applyKit(
-          new ItemKit(Maps.newHashMap(), Lists.newArrayList(badBreadChooser.choose(random))), true);
+          new ItemKit(new HashMap<>(), Lists.newArrayList(badBreadChooser.choose(random))), true);
       badBreadSet.remove(playerId);
     } else {
       player.applyKit(
-          new ItemKit(Maps.newHashMap(), Lists.newArrayList(breadChooser.choose(random))), true);
+          new ItemKit(new HashMap<>(), Lists.newArrayList(breadChooser.choose(random))), true);
     }
   }
 

@@ -3,7 +3,6 @@ package dev.pgm.community.settings.services;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
-import com.google.common.collect.Maps;
 import dev.pgm.community.database.DatabaseExecutor;
 import dev.pgm.community.feature.SQLFeatureBase;
 import dev.pgm.community.settings.UserSetting;
@@ -13,6 +12,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
 public class SQLUserSettingsService extends SQLFeatureBase<UserSetting, String>
@@ -92,7 +92,7 @@ public class SQLUserSettingsService extends SQLFeatureBase<UserSetting, String>
   }
 
   private static class PlayerSettings {
-    private final Map<String, String> values = Maps.newConcurrentMap();
+    private final Map<String, String> values = new ConcurrentHashMap<>();
     private volatile boolean loaded;
 
     public Map<String, String> getValues() {

@@ -3,8 +3,6 @@ package dev.pgm.community.polls;
 import static net.kyori.adventure.text.Component.text;
 import static tc.oc.pgm.util.text.TextException.exception;
 
-import com.google.common.collect.Lists;
-import com.google.common.collect.Sets;
 import dev.pgm.community.mutations.MutationType;
 import dev.pgm.community.polls.ending.EndAction;
 import dev.pgm.community.polls.ending.types.CommandEndAction;
@@ -16,6 +14,7 @@ import dev.pgm.community.polls.types.MultiChoicePoll;
 import dev.pgm.community.polls.types.SingleChoicePoll;
 import dev.pgm.community.utils.CommandAudience;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -38,7 +37,7 @@ public class PollBuilder {
   private Duration duration;
 
   // Optional
-  private final Set<EndAction> endActions = Sets.newHashSet();
+  private final Set<EndAction> endActions = new HashSet<>();
 
   public PollBuilder(PollConfig config, PollEditAlerter alert) {
     this.alert = alert;
@@ -146,7 +145,7 @@ public class PollBuilder {
   public Poll build() {
     Poll poll;
 
-    List<EndAction> actions = Lists.newArrayList();
+    List<EndAction> actions = new ArrayList<>();
 
     if (endActions.isEmpty()) {
       endActions.add(new NullEndAction());

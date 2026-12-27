@@ -2,11 +2,11 @@ package dev.pgm.community.mobs;
 
 import static dev.pgm.community.util.EntityUtils.ENTITY_UTILS;
 
-import com.google.common.collect.Maps;
-import com.google.common.collect.Sets;
 import dev.pgm.community.Community;
 import dev.pgm.community.feature.FeatureBase;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -47,9 +47,9 @@ public class MobFeature extends FeatureBase {
 
   public MobFeature(Configuration config, Logger logger) {
     super(new MobConfig(config), logger, "Mobs");
-    this.ownedMobs = Maps.newHashMap();
-    this.followTargets = Maps.newHashMap();
-    this.attackers = Sets.newHashSet();
+    this.ownedMobs = new HashMap<>();
+    this.followTargets = new HashMap<>();
+    this.attackers = new HashSet<>();
     this.speed = DEFAULT_SPEED;
     if (getMobConfig().isEnabled()) {
       enable();
@@ -81,9 +81,7 @@ public class MobFeature extends FeatureBase {
   private void trackMob(LivingEntity mob) {
     for (MetadataValue value : mob.getMetadata(OWNER_METADATA)) {
       if (value.getOwningPlugin() == Community.get() && value.value() instanceof UUID ownerId) {
-        ownedMobs
-            .computeIfAbsent(ownerId, ignored -> Maps.newHashMap())
-            .put(mob.getUniqueId(), mob);
+        ownedMobs.computeIfAbsent(ownerId, ignored -> new HashMap<>()).put(mob.getUniqueId(), mob);
         return;
       }
     }
