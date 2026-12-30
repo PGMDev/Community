@@ -28,6 +28,9 @@ public class Channels {
   // SPONSOR_CLAIM - Used to remove a player's queued sponsor request from other servers
   public static final String SPONSOR_CLAIM = formatChannel("sponsor_claim");
 
+  // IGNORE_UPDATE - Used to update a player's cached ignored players on other servers
+  public static final String IGNORE_UPDATE = formatChannel("ignore_update");
+
   private static String formatChannel(String name) {
     return "community_" + name;
   }

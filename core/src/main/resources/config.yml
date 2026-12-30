@@ -195,6 +195,12 @@ friends:
 
   pgm-integration: true # Whether Community will attempt to hook into PGM for extended friend features (tablist / joins / death messages)
   request-cooldown: 1h # How long a player must wait to re-request someone who rejected them (0s to disable)
+
+# Ignore - Lets players hide chat and private messages from other players (requires PGM)
+ignore:
+  enabled: true
+
+  max-entries: 10 # Max amount of players someone can ignore
   
 # Teleports - Teleport commands include /tp, /bring, and /tploc
 teleports:

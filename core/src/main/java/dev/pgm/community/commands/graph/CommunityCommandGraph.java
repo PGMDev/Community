@@ -21,6 +21,7 @@ import dev.pgm.community.commands.providers.TargetPlayerParser;
 import dev.pgm.community.freeze.FreezeCommand;
 import dev.pgm.community.friends.commands.FriendshipCommand;
 import dev.pgm.community.history.MatchHistoryCommand;
+import dev.pgm.community.ignore.commands.IgnoreCommand;
 import dev.pgm.community.mobs.MobCommand;
 import dev.pgm.community.moderation.commands.BanCommand;
 import dev.pgm.community.moderation.commands.BlockGlitchCommand;
@@ -126,6 +127,9 @@ public class CommunityCommandGraph extends CommandGraph<Community> {
 
     // Friends
     register(new FriendshipCommand());
+
+    // Ignore
+    register(new IgnoreCommand());
 
     // History
     register(new MatchHistoryCommand());
