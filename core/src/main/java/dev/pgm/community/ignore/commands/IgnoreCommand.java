@@ -66,7 +66,7 @@ public class IgnoreCommand extends CommunityCommand {
     // Players who can't see through a nick ignore the nick itself
     Player nicked = Players.getPlayer(sender.getSender(), identifier);
     if (nicked != null
-        && !VisibilityUtils.shouldRevealDisguise(sender.getSender(), nicked)
+        && !Players.shouldRevealNick(sender.getSender(), nicked)
         && Players.getVisibleName(sender.getSender(), nicked).equalsIgnoreCase(identifier)) {
       Component name = PlayerComponent.player(nicked, NameStyle.FANCY);
       ignores

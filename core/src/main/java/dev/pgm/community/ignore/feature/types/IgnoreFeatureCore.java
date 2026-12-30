@@ -13,7 +13,6 @@ import dev.pgm.community.network.feature.NetworkFeature;
 import dev.pgm.community.network.subs.types.IgnoreSubscriber;
 import dev.pgm.community.network.updates.types.IgnoreUpdate;
 import dev.pgm.community.utils.PGMUtils;
-import dev.pgm.community.utils.VisibilityUtils;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -37,6 +36,7 @@ import tc.oc.pgm.api.integration.Integration;
 import tc.oc.pgm.api.player.MatchPlayer;
 import tc.oc.pgm.channels.AdminChannel;
 import tc.oc.pgm.channels.PrivateMessageChannel;
+import tc.oc.pgm.util.Players;
 
 public class IgnoreFeatureCore extends FeatureBase implements IgnoreFeature {
 
@@ -111,7 +111,7 @@ public class IgnoreFeatureCore extends FeatureBase implements IgnoreFeature {
       // so ignores never reveal who is behind a nick
       boolean applies = ignore.nick() != null
           ? ignore.nick().equalsIgnoreCase(nick)
-          : VisibilityUtils.shouldRevealDisguise(viewer, sender);
+          : Players.shouldRevealNick(viewer, sender);
       if (applies) return true;
     }
     return false;
