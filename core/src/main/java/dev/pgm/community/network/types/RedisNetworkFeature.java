@@ -113,7 +113,15 @@ public class RedisNetworkFeature extends NetworkFeatureBase {
       Jedis jedi = null;
       boolean registered = false;
       try {
-        jedi = pool.getResource();
+        // Held until shutdown, so keep subscriptions out of the publishing pool
+        jedi = new Jedis(
+            getNetworkConfig().getHost(),
+            getNetworkConfig().getPort(),
+            Protocol.DEFAULT_TIMEOUT,
+            getNetworkConfig().isSSL());
+        String password = getNetworkConfig().getPassword();
+        if (password != null) jedi.auth(password);
+
         synchronized (lifecycleLock) {
           if (shuttingDown) return;
           subscriptionConnections.add(jedi);
